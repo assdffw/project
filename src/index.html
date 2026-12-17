@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyCards — карточки для запоминания</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">SC</span>
+        <div>
+          <h1 class="brand-title">StudyCards</h1>
+          <p class="brand-subtitle">Карточки «вопрос — ответ» для спокойного запоминания</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="workspace" aria-labelledby="sets-heading">
+        <div class="workspace-head">
+          <h2 id="sets-heading" class="section-title">Мои наборы</h2>
+          <button id="toggle-form" class="button button-accent" type="button">Новый набор</button>
+        </div>
+
+        <p id="storage-error" class="notice notice-error" hidden></p>
+
+        <form id="set-form" class="set-form" hidden novalidate>
+          <label class="field">
+            <span class="field-label">Название набора</span>
+            <input id="set-title" name="title" type="text" maxlength="80" required
+                   placeholder="Например: Английские неправильные глаголы">
+          </label>
+          <label class="field">
+            <span class="field-label">Описание <span class="field-hint">(необязательно)</span></span>
+            <input id="set-description" name="description" type="text" maxlength="160"
+                   placeholder="Зачем этот набор: экзамен, проект, язык">
+          </label>
+          <p id="form-error" class="notice notice-error" hidden></p>
+          <div class="form-actions">
+            <button class="button button-accent" type="submit">Создать набор</button>
+            <button id="cancel-form" class="button button-quiet" type="button">Отмена</button>
+          </div>
+        </form>
+
+        <p id="sets-empty" class="empty-state" hidden>
+          <span class="empty-mark" aria-hidden="true">✳</span>
+          Пока ни одного набора. Создайте первый — и начните с пары карточек.
+        </p>
+
+        <ul id="sets-list" class="sets-list" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <p>Данные хранятся локально в вашем браузере — без регистрации и сервера.</p>
+    </footer>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
