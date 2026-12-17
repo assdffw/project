@@ -19,7 +19,7 @@
     </header>
 
     <main class="content">
-      <section class="workspace" aria-labelledby="sets-heading">
+      <section id="sets-workspace" class="workspace" aria-labelledby="sets-heading">
         <div class="workspace-head">
           <h2 id="sets-heading" class="section-title">Мои наборы</h2>
           <button id="toggle-form" class="button button-accent" type="button">Новый набор</button>
@@ -51,6 +51,22 @@
         </p>
 
         <ul id="sets-list" class="sets-list" aria-live="polite"></ul>
+      </section>
+
+      <section id="set-view" class="workspace set-view" aria-labelledby="set-view-title" hidden>
+        <button id="back-to-sets" class="button button-quiet" type="button">← Все наборы</button>
+        <div class="set-view-head">
+          <h2 id="set-view-title" class="section-title"></h2>
+          <span id="set-view-meta" class="set-meta"></span>
+        </div>
+        <p id="set-view-description" class="set-view-description" hidden></p>
+
+        <p id="set-cards-empty" class="empty-state" hidden>
+          <span class="empty-mark" aria-hidden="true">✳</span>
+          В этом наборе пока нет карточек.
+        </p>
+
+        <ul id="set-cards-list" class="cards-list" aria-live="polite"></ul>
       </section>
     </main>
 

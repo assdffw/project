@@ -15,9 +15,18 @@
     storageError: document.getElementById('storage-error'),
     empty: document.getElementById('sets-empty'),
     list: document.getElementById('sets-list'),
+    workspace: document.getElementById('sets-workspace'),
+    setView: document.getElementById('set-view'),
+    setViewTitle: document.getElementById('set-view-title'),
+    setViewMeta: document.getElementById('set-view-meta'),
+    setViewDescription: document.getElementById('set-view-description'),
+    setCardsEmpty: document.getElementById('set-cards-empty'),
+    setCardsList: document.getElementById('set-cards-list'),
+    backToSets: document.getElementById('back-to-sets'),
   };
 
   let state = storageApi.emptyData();
+  let currentSetId = null;
 
   function pluralCards(n) {
     const mod10 = n % 10;
@@ -27,7 +36,51 @@
     return n + ' карточек';
   }
 
+  function renderCards(set) {
+    els.setCardsList.replaceChildren();
+    els.setCardsEmpty.hidden = set.cards.length > 0;
+
+    for (const card of set.cards) {
+      const item = document.createElement('li');
+      item.className = 'card-item';
+
+      const front = document.createElement('p');
+      front.className = 'card-front';
+      front.textContent = card.front;
+
+      const back = document.createElement('p');
+      back.className = 'card-back';
+      back.textContent = card.back;
+
+      item.append(front, back);
+      els.setCardsList.append(item);
+    }
+  }
+
+  function renderSet() {
+    const set = storageApi.getSet(state, currentSetId);
+    if (!set) {
+      currentSetId = null;
+      render();
+      return;
+    }
+    els.workspace.hidden = true;
+    els.setView.hidden = false;
+    els.setViewTitle.textContent = set.title;
+    els.setViewMeta.textContent = pluralCards(set.cards.length);
+    els.setViewDescription.textContent = set.description;
+    els.setViewDescription.hidden = !set.description;
+    renderCards(set);
+  }
+
   function render() {
+    if (currentSetId) {
+      renderSet();
+      return;
+    }
+
+    els.setView.hidden = true;
+    els.workspace.hidden = false;
     els.list.replaceChildren();
     const sets = state.sets;
 
@@ -54,10 +107,25 @@
       meta.className = 'set-meta';
       meta.textContent = pluralCards(set.cards.length);
 
-      item.append(body, meta);
+      const open = document.createElement('button');
+      open.className = 'button button-quiet set-open';
+      open.type = 'button';
+      open.textContent = 'Открыть';
+      open.addEventListener('click', () => {
+        currentSetId = set.id;
+        showForm(false);
+        render();
+      });
+
+      item.append(body, meta, open);
       els.list.append(item);
     }
   }
+
+  els.backToSets.addEventListener('click', () => {
+    currentSetId = null;
+    render();
+  });
 
   function persist() {
     storageApi.save(window.localStorage, state);
