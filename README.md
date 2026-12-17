@@ -33,5 +33,6 @@ StudyCards — учебное веб-приложение для создани�
 ## Документация
 
 - [GitHub Wiki](https://github.com/assdffw/project/wiki)
-- Страница команды: `Team`
-- Процесс разработки: `Development`
+- [Команда проекта (Team)](https://github.com/assdffw/project/wiki/Team)
+- [Процесс разработки (Development)](https://github.com/assdffw/project/wiki/Development)
+- [Kanban-доска проекта](https://github.com/users/assdffw/projects/1)
