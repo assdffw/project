@@ -23,6 +23,10 @@
     setCardsEmpty: document.getElementById('set-cards-empty'),
     setCardsList: document.getElementById('set-cards-list'),
     backToSets: document.getElementById('back-to-sets'),
+    cardForm: document.getElementById('card-form'),
+    cardFront: document.getElementById('card-front'),
+    cardBack: document.getElementById('card-back'),
+    cardFormError: document.getElementById('card-form-error'),
   };
 
   let state = storageApi.emptyData();
@@ -125,6 +129,26 @@
   els.backToSets.addEventListener('click', () => {
     currentSetId = null;
     render();
+  });
+
+  els.cardForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    els.cardFormError.hidden = true;
+    try {
+      const result = storageApi.createCard(state, currentSetId, {
+        front: els.cardFront.value,
+        back: els.cardBack.value,
+      });
+      state = result.data;
+      persist();
+      els.cardFront.value = '';
+      els.cardBack.value = '';
+      render();
+      els.cardFront.focus();
+    } catch (error) {
+      els.cardFormError.textContent = error.message;
+      els.cardFormError.hidden = false;
+    }
   });
 
   function persist() {

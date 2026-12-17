@@ -83,3 +83,29 @@ test('validate требует у карточки идентификатор, в
   assert.equal(check.ok, false);
   assert.match(check.reason, /карточк/i);
 });
+
+test('createCard добавляет карточку в набор с обрезанными вопросом и ответом', () => {
+  const data = storage.createSet(storage.emptyData(), { title: 'Космос' }).data;
+  const setId = data.sets[0].id;
+
+  const result = storage.createCard(data, setId, { front: '  Ближайшая звезда? ', back: '  Солнце ' });
+
+  assert.equal(result.card.front, 'Ближайшая звезда?');
+  assert.equal(result.card.back, 'Солнце');
+  const set = storage.getSet(result.data, setId);
+  assert.equal(set.cards.length, 1);
+  assert.equal(set.cards[0].id, result.card.id);
+});
+
+test('createCard отклоняет пустые вопрос или ответ', () => {
+  const data = storage.createSet(storage.emptyData(), { title: 'Космос' }).data;
+  const setId = data.sets[0].id;
+
+  assert.throws(() => storage.createCard(data, setId, { front: ' ', back: 'Солнце' }), /вопрос/i);
+  assert.throws(() => storage.createCard(data, setId, { front: 'Звезда?', back: '' }), /ответ/i);
+});
+
+test('createCard отклоняет неизвестный набор и не портит данные', () => {
+  const data = storage.createSet(storage.emptyData(), { title: 'Космос' }).data;
+  assert.throws(() => storage.createCard(data, 'set-нет', { front: 'а', back: 'б' }), /набор/i);
+});
