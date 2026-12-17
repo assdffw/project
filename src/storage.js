@@ -58,6 +58,29 @@
     return data.sets.find((set) => set.id === id) || null;
   }
 
+  function makeCardId() {
+    return 'card-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+  }
+
+  function createCard(data, setId, input) {
+    const set = getSet(data, setId);
+    if (!set) {
+      throw new Error('Набор не найден');
+    }
+    const front = typeof input.front === 'string' ? input.front.trim() : '';
+    const back = typeof input.back === 'string' ? input.back.trim() : '';
+    if (!front) {
+      throw new Error('Вопрос обязателен');
+    }
+    if (!back) {
+      throw new Error('Ответ обязателен');
+    }
+    const card = { id: makeCardId(), front, back };
+    const sets = data.sets.map((item) =>
+      item.id === setId ? { ...item, cards: [...item.cards, card] } : item);
+    return { data: { ...data, sets }, card };
+  }
+
   function save(storage, data) {
     storage.setItem(STORAGE_KEY, JSON.stringify(data));
   }
@@ -78,5 +101,5 @@
     return { data: parsed, error: null };
   }
 
-  return { STORAGE_KEY, CURRENT_VERSION, emptyData, validate, createSet, getSet, save, load };
+  return { STORAGE_KEY, CURRENT_VERSION, emptyData, validate, createSet, getSet, createCard, save, load };
 });

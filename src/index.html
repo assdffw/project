@@ -61,6 +61,24 @@
         </div>
         <p id="set-view-description" class="set-view-description" hidden></p>
 
+        <form id="card-form" class="card-form" novalidate>
+          <h3 class="card-form-title">Новая карточка</h3>
+          <label class="field">
+            <span class="field-label">Вопрос</span>
+            <input id="card-front" name="front" type="text" maxlength="200" required
+                   placeholder="Например: Столица Австралии?">
+          </label>
+          <label class="field">
+            <span class="field-label">Ответ</span>
+            <input id="card-back" name="back" type="text" maxlength="200" required
+                   placeholder="Канберра">
+          </label>
+          <p id="card-form-error" class="notice notice-error" hidden></p>
+          <div class="form-actions">
+            <button class="button button-accent" type="submit">Добавить карточку</button>
+          </div>
+        </form>
+
         <p id="set-cards-empty" class="empty-state" hidden>
           <span class="empty-mark" aria-hidden="true">✳</span>
           В этом наборе пока нет карточек.
