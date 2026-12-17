@@ -373,3 +373,17 @@ body {
   font-size: 17px;
   font-weight: 600;
 }
+
+/* Опасное действие: удаление */
+
+.button-danger {
+  color: #8f2f1f;
+  border-color: #e0b4a8;
+}
+
+.button-danger:hover {
+  background: #fbeee9;
+  border-color: #c97d69;
+}
+
+.set-delete { flex: none; }
