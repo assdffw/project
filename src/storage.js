@@ -30,6 +30,12 @@
       if (!isNonEmptyString(set.id)) return { ok: false, reason: 'у набора нет идентификатора' };
       if (!isNonEmptyString(set.title)) return { ok: false, reason: 'у набора нет названия' };
       if (!Array.isArray(set.cards)) return { ok: false, reason: 'поле cards должно быть массивом' };
+      for (const card of set.cards) {
+        if (!card || typeof card !== 'object') return { ok: false, reason: 'карточка должна быть объектом' };
+        if (!isNonEmptyString(card.id)) return { ok: false, reason: 'у карточки нет идентификатора' };
+        if (!isNonEmptyString(card.front)) return { ok: false, reason: 'у карточки нет вопроса' };
+        if (!isNonEmptyString(card.back)) return { ok: false, reason: 'у карточки нет ответа' };
+      }
     }
     return { ok: true, reason: null };
   }
@@ -46,6 +52,10 @@
     const description = typeof input.description === 'string' ? input.description.trim() : '';
     const set = { id: makeId(), title, description, cards: [], createdAt: new Date().toISOString() };
     return { data: { ...data, sets: [...data.sets, set] }, set };
+  }
+
+  function getSet(data, id) {
+    return data.sets.find((set) => set.id === id) || null;
   }
 
   function save(storage, data) {
@@ -68,5 +78,5 @@
     return { data: parsed, error: null };
   }
 
-  return { STORAGE_KEY, CURRENT_VERSION, emptyData, validate, createSet, save, load };
+  return { STORAGE_KEY, CURRENT_VERSION, emptyData, validate, createSet, getSet, save, load };
 });

@@ -64,3 +64,22 @@ test('validate отбраковывает данные с неверной ст�
   assert.equal(storage.validate({ version: 1, sets: 'нет' }).ok, false);
   assert.equal(storage.validate({ version: 1, sets: [] }).ok, true);
 });
+
+test('getSet находит набор по id и возвращает null для неизвестного id', () => {
+  const data = storage.createSet(storage.emptyData(), { title: 'Космос' }).data;
+  const id = data.sets[0].id;
+
+  assert.equal(storage.getSet(data, id).title, 'Космос');
+  assert.equal(storage.getSet(data, 'set-нет-такого'), null);
+});
+
+test('validate требует у карточки идентификатор, вопрос и ответ', () => {
+  const data = storage.createSet(storage.emptyData(), { title: 'Космос' }).data;
+  data.sets[0].cards.push({ id: 'card-1', front: 'Ближайшая звезда?', back: 'Солнце' });
+  assert.equal(storage.validate(data).ok, true);
+
+  data.sets[0].cards.push({ id: 'card-2', front: '   ', back: 'что-то' });
+  const check = storage.validate(data);
+  assert.equal(check.ok, false);
+  assert.match(check.reason, /карточк/i);
+});
