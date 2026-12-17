@@ -1,0 +1,303 @@
+/* StudyCards — тёплая бумажная эстетика, локальные шрифты без сети. */
+
+:root {
+  --paper: #f4eee1;
+  --paper-deep: #ebe2cf;
+  --ink: #23303a;
+  --ink-soft: #55636e;
+  --line: #cdc3ad;
+  --accent: #b4552d;
+  --accent-deep: #8f3f1e;
+  --card: #fbf8f0;
+  --shadow: 0 10px 24px rgba(35, 48, 58, 0.09);
+  --radius: 14px;
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.5;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(180, 85, 45, 0.08), transparent 42%),
+    radial-gradient(circle at 88% 92%, rgba(35, 48, 58, 0.07), transparent 46%),
+    repeating-linear-gradient(0deg, transparent 0 31px, rgba(35, 48, 58, 0.035) 31px 32px),
+    var(--paper);
+}
+
+.page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 48px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Шапка */
+
+.masthead {
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 20px;
+  margin-bottom: 40px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.brand-mark {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  color: var(--paper);
+  background: var(--ink);
+  border-radius: 12px 4px 12px 4px;
+}
+
+.brand-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(30px, 5vw, 42px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+.brand-subtitle {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+/* Рабочая область */
+
+.content { flex: 1; }
+
+.workspace {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px clamp(18px, 4vw, 36px) 32px;
+}
+
+.workspace-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* Кнопки */
+
+.button {
+  font: inherit;
+  font-size: 15px;
+  border-radius: 10px;
+  padding: 10px 20px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.button:active { transform: translateY(1px); }
+
+.button-accent {
+  color: #fdf8ef;
+  background: var(--accent);
+  border-color: var(--accent-deep);
+}
+
+.button-accent:hover { background: var(--accent-deep); }
+
+.button-quiet {
+  color: var(--ink-soft);
+  background: transparent;
+  border-color: var(--line);
+}
+
+.button-quiet:hover {
+  color: var(--ink);
+  border-color: var(--ink-soft);
+}
+
+/* Форма */
+
+.set-form {
+  display: grid;
+  gap: 14px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  background: rgba(244, 238, 225, 0.5);
+  animation: rise 0.25s ease both;
+}
+
+.field { display: grid; gap: 6px; }
+
+.field-label {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.field-hint {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.field input {
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: #fffdf7;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 11px 14px;
+}
+
+.field input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Сообщения */
+
+.notice {
+  margin: 0;
+  border-radius: 9px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+.notice-error {
+  color: #7c2d12;
+  background: #fbe9dc;
+  border: 1px solid #e3b598;
+}
+
+[hidden] { display: none !important; }
+
+/* Пустое состояние */
+
+.empty-state {
+  margin: 8px 0 4px;
+  padding: 32px 20px;
+  text-align: center;
+  color: var(--ink-soft);
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+.empty-mark {
+  display: block;
+  font-size: 26px;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+/* Список наборов */
+
+.sets-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.set-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  background: #fffdf7;
+  padding: 16px 20px;
+  animation: rise 0.3s ease both;
+}
+
+.set-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.set-description {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.set-meta {
+  flex: none;
+  font-size: 13px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  padding-top: 4px;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Подвал */
+
+.colophon {
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.colophon p { margin: 0; }
+
+@media (max-width: 560px) {
+  .page { padding: 28px 16px 24px; }
+  .workspace-head { flex-direction: column; align-items: flex-start; }
+  .set-card { flex-direction: column; gap: 6px; }
+}
