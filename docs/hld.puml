@@ -1,0 +1,25 @@
+@startuml StudyCards-HLD
+title StudyCards — HLD (компонентная диаграмма)
+
+skinparam componentStyle rectangle
+skinparam shadowing false
+
+actor "Пользователь\n(студент, школьник)" as User
+actor "Разработчик\n(команда проекта)" as Dev
+
+rectangle "Браузер пользователя" {
+  component "Интерфейс приложения\nHTML + CSS" as UI
+  component "Логика приложения\nJavaScript" as Logic
+  database "localStorage\nнаборы и карточки (JSON)" as LS
+}
+
+cloud "Статический хостинг\nGitHub Pages / локальный файл" as Host
+cloud "GitHub\nрепозиторий, Issues, Wiki" as GH
+
+User --> UI : открывает приложение,\nработает с карточками
+UI --> Logic : события интерфейса
+Logic --> LS : чтение и запись JSON
+Host --> UI : отдаёт статические файлы
+Dev --> GH : ведёт код и задачи
+GH --> Host : публикует версию
+@enduml
