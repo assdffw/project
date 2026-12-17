@@ -109,3 +109,20 @@ test('createCard отклоняет неизвестный набор и не п
   const data = storage.createSet(storage.emptyData(), { title: 'Космос' }).data;
   assert.throws(() => storage.createCard(data, 'set-нет', { front: 'а', back: 'б' }), /набор/i);
 });
+
+test('deleteSet удаляет набор и не трогает остальные', () => {
+  let data = storage.createSet(storage.emptyData(), { title: 'Космос' }).data;
+  data = storage.createSet(data, { title: 'История' }).data;
+  const idToDelete = data.sets[0].id;
+
+  const result = storage.deleteSet(data, idToDelete);
+
+  assert.equal(result.data.sets.length, 1);
+  assert.equal(result.data.sets[0].title, 'История');
+  assert.equal(storage.getSet(result.data, idToDelete), null);
+});
+
+test('deleteSet отклоняет неизвестный идентификатор', () => {
+  const data = storage.createSet(storage.emptyData(), { title: 'Космос' }).data;
+  assert.throws(() => storage.deleteSet(data, 'set-нет'), /набор/i);
+});

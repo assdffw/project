@@ -121,7 +121,25 @@
         render();
       });
 
-      item.append(body, meta, open);
+      const remove = document.createElement('button');
+      remove.className = 'button button-danger set-delete';
+      remove.type = 'button';
+      remove.textContent = 'Удалить';
+      remove.addEventListener('click', () => {
+        if (!window.confirm('Удалить набор «' + set.title + '» вместе со всеми карточками?')) {
+          return;
+        }
+        try {
+          state = storageApi.deleteSet(state, set.id).data;
+          persist();
+          render();
+        } catch (error) {
+          els.storageError.textContent = error.message;
+          els.storageError.hidden = false;
+        }
+      });
+
+      item.append(body, meta, open, remove);
       els.list.append(item);
     }
   }

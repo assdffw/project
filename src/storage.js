@@ -81,6 +81,14 @@
     return { data: { ...data, sets }, card };
   }
 
+  function deleteSet(data, id) {
+    const set = getSet(data, id);
+    if (!set) {
+      throw new Error('Набор не найден');
+    }
+    return { data: { ...data, sets: data.sets.filter((item) => item.id !== id) }, set };
+  }
+
   function save(storage, data) {
     storage.setItem(STORAGE_KEY, JSON.stringify(data));
   }
@@ -101,5 +109,5 @@
     return { data: parsed, error: null };
   }
 
-  return { STORAGE_KEY, CURRENT_VERSION, emptyData, validate, createSet, getSet, createCard, save, load };
+  return { STORAGE_KEY, CURRENT_VERSION, emptyData, validate, createSet, getSet, createCard, deleteSet, save, load };
 });
